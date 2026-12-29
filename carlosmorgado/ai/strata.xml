@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <!-- Based on the Strata template by williamkunz (MIT): https://github.com/williamkunz/unraid-templates -->
+  <Name>Strata</Name>
+  <Repository>ghcr.io/niko1221/strata:0.2.45-cuda13</Repository>
+  <Registry>https://github.com/Niko1221/Strata/pkgs/container/strata</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Niko1221/Strata/issues</Support>
+  <Project>https://github.com/Niko1221/Strata</Project>
+  <Overview>Strata serves Qwen4-35B-A3B on an NVIDIA card with an OpenAI- and Anthropic-compatible API. Experts that do not fit on the card are held in system RAM. Based on the template by williamkunz (MIT). LAN only: do not route this through a tunnel.</Overview>
+  <Category>AI:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/carlosmorgado/Unraid-Template/main/carlosmorgado/ai/strata.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/williamkunz/unraid-templates/main/images/strata.png</Icon>
+  <ExtraParams>--runtime=nvidia --ulimit memlock=-1:-1 --shm-size=2g --stop-timeout=120 --restart=on-failure:3</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>Nvidia Driver plugin on driver 580 or newer. Do not set a container memory limit and do not pin CPUs.</Requires>
+  <Config Name="API and WebUI port" Target="8080" Default="8080" Mode="tcp" Description="Chat page, monitor and API. OpenAI clients use /v1." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/cache/appdata/strata" Mode="rw" Description="Model files, prepared pack, presets and logs. Allow about 80 GB. Use the cache path directly, not /mnt/user." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/strata</Config>
+  <Config Name="API key" Target="API_KEY" Default="" Mode="" Description="Key that clients must send, 16 characters or more. Generate it on the server with: openssl rand -hex 24" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Model family" Target="FAMILY" Default="qwen4-35b-a3b" Mode="" Description="Strata's name for the model family." Type="Variable" Display="always" Required="true" Mask="false">qwen4-35b-a3b</Config>
+  <Config Name="Model" Target="MODEL" Default="UD-IQ4_XS|UD-Q4_K_M|UD-Q4_K_XL|UD-IQ3_XXS" Mode="" Description="Unsloth build. UD-IQ4_XS needs the least RAM of the 4-bit builds. UD-Q4_K_M and UD-Q4_K_XL are closer to the original but need more free RAM. Change Preset too when you change this." Type="Variable" Display="always" Required="true" Mask="false">UD-IQ4_XS</Config>
+  <Config Name="Context length" Target="CONTEXT" Default="128k|64k" Mode="" Description="Tokens remembered at once. Hermes Agent needs at least 64000." Type="Variable" Display="always" Required="true" Mask="false">128k</Config>
+  <Config Name="Parallel requests" Target="PARALLEL" Default="1" Mode="" Description="Requests answered at the same time. Keep 1 with 32 GB of RAM: each extra slot takes more memory. Further requests wait their turn." Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+  <Config Name="KV cache type" Target="KV" Default="int8|k8v4|q4_0|fp16" Mode="" Description="Conversation memory format. int8 is Strata's recommendation for this model." Type="Variable" Display="advanced" Required="true" Mask="false">int8</Config>
+  <Config Name="Drafting" Target="DRAFTING" Default="mtp|off|auto|dflash2" Mode="" Description="Guesses words ahead to answer faster. Each guess is checked by the model. Set off when troubleshooting." Type="Variable" Display="advanced" Required="true" Mask="false">mtp</Config>
+  <Config Name="Vision" Target="VISION" Default="off|on|cpu|gpu" Mode="" Description="Picture input. Off saves memory." Type="Variable" Display="advanced" Required="true" Mask="false">off</Config>
+  <Config Name="Preset" Target="PRESET" Default="qwen4-ud-iq4-xs" Mode="" Description="Name of the saved setup in the Data folder. Use a different name for each model." Type="Variable" Display="advanced" Required="true" Mask="false">qwen4-ud-iq4-xs</Config>
+  <Config Name="Engine settings" Target="STRATA_SET" Default="" Mode="" Description="Advanced engine settings as space-separated KEY=VALUE pairs. Normally empty." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Allow engine updates" Target="ALLOW_ENGINE_UPDATE" Default="0|1" Mode="" Description="0 keeps the engine that came with the pinned image." Type="Variable" Display="advanced" Required="true" Mask="false">0</Config>
+  <Config Name="GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="GPU UUID from nvidia-smi -L, or all." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
+  <Config Name="Driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Mode="" Description="Driver features passed to the container." Type="Variable" Display="advanced" Required="true" Mask="false">compute,utility</Config>
+</Container>
