@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <!-- Written from the official Docker guide, with the template by mmartial (MIT) as a reference: https://github.com/mmartial/unraid-templates -->
+  <Name>HermesAgent</Name>
+  <Repository>nousresearch/hermes-agent:v1.1.2</Repository>
+  <Registry>https://hub.docker.com/r/nousresearch/hermes-agent</Registry>
+  <Network>container:Paperclip</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/NousResearch/hermes-agent/issues</Support>
+  <Project>https://hermes-agent.nousresearch.com/</Project>
+  <Overview>Hermes Agent runs tasks sent by Paperclip, using the model served by Strata. It shares Paperclip's network, so Paperclip reaches it at http://127.0.0.1:8642 and no port is published. Install and start Paperclip first. Restart this container whenever Paperclip is restarted, and rebuild it whenever Paperclip is updated or edited. The model is set in config.yaml in the Data folder. Reference: template by mmartial (MIT).</Overview>
+  <Category>AI:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/carlosmorgado/Unraid-Template/main/carlosmorgado/ai/hermes-agent.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/banner.png</Icon>
+  <ExtraParams>--memory=4g --shm-size=1g --pids-limit=2048 --stop-timeout=60</ExtraParams>
+  <PostArgs>gateway run</PostArgs>
+  <CPUset/>
+  <Requires>A running container named Paperclip, and a running Strata server.</Requires>
+  <Config Name="Data" Target="/opt/data" Default="/mnt/cache/appdata/hermes" Mode="rw" Description="Configuration, sessions, skills and memories. Owned by UID 10000. Never share it between two Hermes containers." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/hermes</Config>
+  <Config Name="Gateway API key" Target="API_SERVER_KEY" Default="" Mode="" Description="Key Paperclip sends to Hermes. Generate it on the server with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Strata API key" Target="STRATA_API_KEY" Default="" Mode="" Description="The API key set in the Strata container. config.yaml reads it from here." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Enable gateway API" Target="API_SERVER_ENABLED" Default="true" Mode="" Description="Paperclip needs this API." Type="Variable" Display="advanced" Required="true" Mask="false">true</Config>
+  <Config Name="Gateway API address" Target="API_SERVER_HOST" Default="127.0.0.1" Mode="" Description="127.0.0.1 limits the API to this container and Paperclip." Type="Variable" Display="advanced" Required="true" Mask="false">127.0.0.1</Config>
+  <Config Name="User ID" Target="HERMES_UID" Default="10000" Mode="" Description="User that runs Hermes and owns the Data folder." Type="Variable" Display="advanced" Required="true" Mask="false">10000</Config>
+  <Config Name="Group ID" Target="HERMES_GID" Default="10000" Mode="" Description="Group that runs Hermes and owns the Data folder." Type="Variable" Display="advanced" Required="true" Mask="false">10000</Config>
+</Container>
