@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <!-- Based on the Paperclip template by junkerderprovinz (MIT): https://github.com/junkerderprovinz/unraid-apps -->
+  <Name>Paperclip</Name>
+  <Repository>ghcr.io/paperclipai/paperclip:2026.1221.0</Repository>
+  <Registry>https://github.com/paperclipai/paperclip/pkgs/container/paperclip</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/paperclipai/paperclip/issues</Support>
+  <Project>https://github.com/paperclipai/paperclip</Project>
+  <Overview>Paperclip gives AI agents tasks and tracks their work. Official image with its built-in PostgreSQL database. HermesAgent shares this container's network, so restart HermesAgent whenever this container is restarted, and rebuild it whenever this container is updated or edited. After the first start, open the WebUI at once, create an account and choose Claim this instance: the first account to do so becomes admin. Based on the template by junkerderprovinz (MIT). LAN only: do not route this through a tunnel.</Overview>
+  <Category>AI: Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:3100]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/carlosmorgado/Unraid-Template/main/carlosmorgado/ai/paperclip.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png</Icon>
+  <ExtraParams>--memory=4g --pids-limit=2048 --stop-timeout=90</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>Generate both secrets on the server before the first start. The image is large (about 17 GB unpacked).</Requires>
+  <Config Name="WebUI port" Target="3100" Default="3100" Mode="tcp" Description="Web interface and API. Change Public URL to match if you change this." Type="Port" Display="always" Required="true" Mask="false">3100</Config>
+  <Config Name="Data" Target="/paperclip" Default="/mnt/cache/appdata/paperclip" Mode="rw" Description="Database, agent workspaces, uploads and the key that encrypts stored secrets. Owned by UID 1000." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/paperclip</Config>
+  <Config Name="Public URL" Target="PAPERCLIP_PUBLIC_URL" Default="http://192.168.0.251:3100" Mode="" Description="Address you open Paperclip at, with the port. Other hostnames are refused unless listed under Allowed hostnames." Type="Variable" Display="always" Required="true" Mask="false">http://192.168.0.251:3100</Config>
+  <Config Name="Auth secret" Target="BETTER_AUTH_SECRET" Default="" Mode="" Description="Signs login sessions. Generate it on the server with: openssl rand -hex 32. Keep it unchanged." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Tool action signing secret" Target="PAPERCLIP_TOOL_ACTION_SIGNING_SECRET" Default="" Mode="" Description="Signs approved tool actions. Use a separate value from: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Allowed hostnames" Target="PAPERCLIP_ALLOWED_HOSTNAMES" Default="localhost,127.0.0.1" Mode="" Description="Extra hostnames accepted, comma-separated, without http:// or a port. The loopback names let HermesAgent call Paperclip." Type="Variable" Display="advanced" Required="false" Mask="false">localhost,127.0.0.1</Config>
+  <Config Name="Deployment mode" Target="PAPERCLIP_DEPLOYMENT_MODE" Default="authenticated" Mode="" Description="authenticated requires everyone to sign in." Type="Variable" Display="advanced" Required="true" Mask="false">authenticated</Config>
+  <Config Name="Exposure" Target="PAPERCLIP_DEPLOYMENT_EXPOSURE" Default="private" Mode="" Description="private is for LAN use and lets the first signed-in account claim the instance in the browser." Type="Variable" Display="advanced" Required="true" Mask="false">private</Config>
+  <Config Name="Disable telemetry" Target="PAPERCLIP_TELEMETRY_DISABLED" Default="1|0" Mode="" Description="1 stops usage statistics being sent to the developers." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+</Container>
