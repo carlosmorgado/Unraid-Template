@@ -23,19 +23,28 @@ With `resident-experts=on`, RAM keeps the experts that are not on the GPU, plus 
 
 To undo it, set `resident-experts=off` and apply. Do not just empty the field: Strata may keep the old value in its saved preset.
 
-## Measurements
+## Before and after
 
-Ryzen 9 3900X, 32 GB RAM, RTX 5070 Ti 16 GB. One run each.
+Ryzen 9 3900X, 32 GB RAM, RTX 5070 Ti 16 GB. Measured on 2026-12-30 with nothing else using the GPU. Speeds come from the engine log.
 
-| | Default | `resident-experts=on` |
+| | Before (default) | After (`resident-experts=on`) |
 |---|---|---|
-| Free RAM, model loaded | 4.0 GiB | to be measured |
-| Strata RAM | 19.3 GiB | to be measured |
-| Experts on the GPU | 9,680 of 10,240 | to be measured |
-| Writing, short prompt | 224 tokens/s | to be measured |
-| Writing, 37,748-token prompt | 168 tokens/s | to be measured |
-| Reading, 37,748-token prompt | 9,291 tokens/s | to be measured |
-| Arithmetic, tool call, long-text recall | all passed | to be measured |
+| Free RAM, after the test | 4.0 GiB | 9.0 GiB |
+| Strata RAM (Docker page) | 18.6 GiB | 14.5 GiB |
+| Experts held in RAM | 11.3 GiB | 3.0 GiB |
+| Experts on the GPU | 9,680 of 10,240 | 9,755 of 10,240 |
+| GPU memory used | 94% | 94% |
+| Writing, short prompt | 223 tokens/s | 212 tokens/s |
+| Writing, 37,750-token prompt | 241 tokens/s | 247 tokens/s |
+| Reading, 37,750-token prompt (two reads) | 9,385 and 7,135 tokens/s | 8,381 and 9,403 tokens/s |
+| Arithmetic (3), tool call, long-text recall | all passed | all passed |
+| Engine | 0.1.99 | 0.1.97 |
+
+The engine version also changed between the two runs, so small speed differences cannot be put down to the setting alone.
+
+## Known issue: engine version
+
+The image is pinned and engine updates are off, but the engine has still varied between 0.1.97 and 0.1.99. The cause is not known. The first line of each start in the engine log (`state/strata/launch/<preset>.engine.log`) shows the version in use; `engine-version.json` does not reliably show it.
 
 ## If RAM is still short
 
